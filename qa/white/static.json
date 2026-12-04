@@ -1,0 +1,544 @@
+{
+  "commands": [
+    "ruff check --isolated --output-format=json --select=E,W,F,I,B,UP,SIM,C4,PIE,RET,RUF,S,N,ANN,BLE,A,PL,PTH,TRY,PERF,FURB,ARG,DTZ,EM --target-version=py311 src/pgmicrograd/valueClass.py src/pgmicrograd/neuralNet.py src/pgmicrograd/visualizeGraph.py",
+    "mypy --strict --no-error-summary --show-error-codes --no-incremental --cache-dir /dev/null src/pgmicrograd/valueClass.py src/pgmicrograd/neuralNet.py src/pgmicrograd/visualizeGraph.py"
+  ],
+  "findings": [
+    {
+      "line": 1,
+      "message": "Invalid module name: 'neuralNet'",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "the module names valueClass, neuralNet and visualizeGraph are the original's.",
+      "rule": "N999",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "the typing import sits next to the original's imports; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "I001",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 11,
+      "message": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "random.uniform initialises weights, not secrets; it is the original's.",
+      "rule": "S311",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 14,
+      "message": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "random.uniform initialises weights, not secrets; it is the original's.",
+      "rule": "S311",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 16,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `x`",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 18,
+      "message": "`zip()` without an explicit `strict=` parameter",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "zip(..., strict=True) would raise where the original pairs a neuron's weights with a shorter or longer input, which the tapes record; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "B905",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 20,
+      "message": "Unnecessary assignment to `output` before `return` statement",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "the original assigns before it returns; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "RET504",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 23,
+      "message": "Consider `[*self.w, self.b]` instead of concatenation",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "list concatenation as the original writes it; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "RUF005",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 31,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `x`",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 31,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `__call__`",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 45,
+      "message": "Line too long (108 > 88)",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "the original's code, kept as written (tests/test_unchanged.py compares the syntax trees), so its long lines stay.",
+      "rule": "E501",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 47,
+      "message": "Consider `[nin, *nouts]` instead of concatenation",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "list concatenation as the original writes it; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "RUF005",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 48,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 52,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `x`",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 52,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `__call__`",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 64,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/neuralNet.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 1,
+      "message": "Invalid module name: 'valueClass'",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the module names valueClass, neuralNet and visualizeGraph are the original's.",
+      "rule": "N999",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 1,
+      "message": "Import block is un-sorted or un-formatted",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the typing import sits next to the original's imports; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "I001",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 4,
+      "message": "Import from `collections.abc` instead: `Callable`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "typing.Callable is used for the annotation of the original's lambda attribute; the import changes nothing at run time.",
+      "rule": "UP035",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 8,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `data`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 8,
+      "message": "Line too long (106 > 88)",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's code, kept as written (tests/test_unchanged.py compares the syntax trees), so its long lines stay.",
+      "rule": "E501",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 20,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 21,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 21,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 22,
+      "message": "Variable `otherVar` in function should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N806",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 24,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 32,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 32,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 34,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 38,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 38,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 41,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 41,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 43,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 44,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 44,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 45,
+      "message": "Variable `otherVar` in function should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N806",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 50,
+      "message": "Trailing whitespace",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's trailing whitespace; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W291",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 55,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 55,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 58,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 58,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 61,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 61,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 63,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 68,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 76,
+      "message": "Replace `0 if self.data < 0 else self.data` with `max(self.data, 0)`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "max(self.data, 0) for the original's conditional expression is an idiom change only; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "FURB136",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 94,
+      "message": "Argument name `otherVar` should be lowercase",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the parameter name otherVar is the original's; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "N803",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 94,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `otherVar`",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 95,
+      "message": "Use of `assert` detected",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the assert in __pow__ is the original's type check (the README says python -O removes it); the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "S101",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 95,
+      "message": "Line too long (93 > 88)",
+      "path": "src/pgmicrograd/valueClass.py",
+      "reason": "the original's code, kept as written (tests/test_unchanged.py compares the syntax trees), so its long lines stay.",
+      "rule": "E501",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 1,
+      "message": "Invalid module name: 'visualizeGraph'",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "the module names valueClass, neuralNet and visualizeGraph are the original's.",
+      "rule": "N999",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 4,
+      "message": "Import block is un-sorted or un-formatted",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "the typing import sits next to the original's imports; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "I001",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 25,
+      "message": "Dynamically typed expressions (typing.Any) are disallowed in `draw_dot`",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "Any is the honest type: a node's data is an int, a float or a complex number, and an operand any number or Value; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "ANN401",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 27,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 32,
+      "message": "Use format specifiers instead of percent format",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "the original's %-formatting of the DOT label; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "UP031",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 32,
+      "message": "Line too long (113 > 88)",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "the original's code, kept as written (tests/test_unchanged.py compares the syntax trees), so its long lines stay.",
+      "rule": "E501",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 38,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    },
+    {
+      "line": 42,
+      "message": "Blank line contains whitespace",
+      "path": "src/pgmicrograd/visualizeGraph.py",
+      "reason": "the original's whitespace on blank lines; the original's code, kept as written (tests/test_unchanged.py compares the syntax trees).",
+      "rule": "W293",
+      "suppressed": true,
+      "tool": "ruff"
+    }
+  ],
+  "language": "python",
+  "tools": {
+    "mypy": "mypy 2.4.1 (compiled: yes)",
+    "ruff": "ruff 0.17.6"
+  }
+}

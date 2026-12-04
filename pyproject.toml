@@ -1,0 +1,123 @@
+[project]
+name = "pgmicrograd"
+version = "0.1.0"
+description = "A scalar autograd engine (Value) with a small neural network library (Neuron, Layer, MLP)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Pushkal Gupta" }]
+keywords = ["autograd", "micrograd", "backpropagation", "neural-network", "education"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Education",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# draw_dot() in pgmicrograd.visualizeGraph; rendering an image also needs the Graphviz
+# program (`dot`) on PATH.
+viz = ["graphviz>=0.20"]
+
+[project.urls]
+Repository = "https://github.com/Pushkal-Gupta/pgmicrograd"
+Original = "https://github.com/Pushkal-Gupta/micrograd"
+Changelog = "https://github.com/Pushkal-Gupta/pgmicrograd/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+  "coverage>=7.6",
+  "graphviz>=0.20",
+  "mypy>=1.11",
+  "pytest>=8",
+  "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pgmicrograd"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pgmicrograd", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# tests/upstream holds the original files byte for byte, for tests/test_unchanged.py.
+# fuzz/ and qa/ are the release-testing tools (fuzz/micrograd_calls.py is the Rust port's
+# wrapper, byte for byte); they are not in the package. The package's code is checked by
+# the qa engine's static analysis as well (qa/report.json, static).
+extend-exclude = ["tests/upstream", "fuzz", "qa"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "D",       # docstrings: the original code has none, and the code is kept as written
+  "COM812",  # trailing commas: formatter rule, conflicts with keeping the original text
+  "CPY001",  # the copyright notice is in LICENSE, as in the original repository
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The three modules are the original's code, kept as written (tests/test_unchanged.py).
+# Every rule below flags layout, naming or idiom, and following any of them would change
+# the code. One would also change behaviour: B905 (zip(..., strict=True) raises where the
+# original pairs a neuron's weights with a shorter or longer input).
+"src/pgmicrograd/valueClass.py" = [
+  "N999",    # module name valueClass is the original's
+  "N803", "N806",  # the parameter name otherVar is the original's
+  "Q000",    # the original's single quotes
+  "I001", "UP035",  # import layout of the added typing import, kept next to the original's
+  "E231", "E225", "E261", "E262", "E265", "E301", "E302", "E305", "W291", "W293",  # spacing
+  "ANN401",  # Any: data is int, float or complex, an operand any number or a Value
+  "PLR2004", # the constants in relu and tanh are the formulas' own
+  "S101",    # the assert in __pow__ is the original's type check (see README)
+  "SLF001",  # _prev and _backward are the original's attribute names
+  "FURB136", # max(self.data, 0) for the original's conditional expression: idiom only
+  "E501",
+]
+"src/pgmicrograd/neuralNet.py" = [
+  "N999", "E231", "E225", "E261", "E262", "E265", "E301", "E302", "E305", "W291", "W293",
+  "I001",
+  "ANN401",  # inputs are any sequence of numbers or Values, or a single Value
+  "S311",    # random.uniform initialises weights; it is not used for security
+  "RUF003",  # the summation sign in a comment is the original's
+  "RUF005",  # list concatenation as the original writes it
+  "B905",    # see above: zip(strict=True) would change behaviour
+  "PERF401", "RET504", "E501", "PLR2004",
+]
+"src/pgmicrograd/visualizeGraph.py" = [
+  "N999", "E231", "E225", "E251", "E261", "E262", "E265", "E301", "E302", "E305", "W291",
+  "W293", "I001", "Q000", "E501",
+  "ANN401",  # draw_dot returns a graphviz.Digraph, which has no type hints
+  "SLF001",  # _prev and _op are the original's attribute names
+  "UP031",   # the original's %-formatting of the label
+  "TC001",   # Value is imported at run time, as in the original
+]
+"tests/**" = [
+  "S101",    # pytest asserts
+  "PLR2004", # expected values in tests
+  "INP001",  # tests are not a package
+  "S603",    # runs this Python on a fixed snippet
+  "S102",    # test_readme.py runs the README's code, which is the point of the test
+]
+"examples/**" = ["INP001", "T201"]
+
+[tool.mypy]
+strict = true
+files = ["src/pgmicrograd", "tests", "examples"]
+exclude = ["tests/upstream/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

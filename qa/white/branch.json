@@ -1,0 +1,65 @@
+{
+  "original": {
+    "hit": 24,
+    "tool": "coverage.py 7.18.0 --branch",
+    "total": 24,
+    "unreached": []
+  },
+  "port": {
+    "available": true,
+    "branches_hit": 139,
+    "branches_total": 146,
+    "command": "coverage run --branch fuzz/adapter.py < tapes",
+    "hit": 421,
+    "tool": "coverage.py --branch",
+    "total": 432,
+    "unit": "lines",
+    "unreached": [
+      {
+        "file": "fuzz/adapter.py",
+        "line": 44
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 45
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 56
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 57
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 60
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 72
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 76
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 77
+      },
+      {
+        "file": "fuzz/adapter.py",
+        "line": 78
+      },
+      {
+        "file": "fuzz/micrograd_calls.py",
+        "line": 103
+      },
+      {
+        "file": "fuzz/micrograd_calls.py",
+        "line": 112
+      }
+    ],
+    "why_not": ""
+  }
+}
